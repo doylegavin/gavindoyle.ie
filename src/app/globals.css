@@ -3120,3 +3120,140 @@ a.channel-tile:hover::before {
     margin: -6px 16px 20px;
   }
 }
+
+/* ============================================================
+   NETFLIX HOVER POPPER — Dec 2026 card pass
+   Pure artwork at rest (no title strip); after a short delay the
+   card grows 1.5x into a floating preview over its neighbours.
+   ============================================================ */
+
+/* Rest state: pure boxart */
+.netflix-card-image {
+  border-radius: 6px;
+}
+
+/* 1.5x popper with Netflix easing. Hover waits ~0.45s; keyboard nav
+   (.active/.highlighted) reacts almost instantly. */
+.netflix-card {
+  transition: transform 0.3s cubic-bezier(0.32, 0.94, 0.6, 1), box-shadow 0.3s ease;
+}
+
+.netflix-card.highlighted,
+.netflix-card.active {
+  transform: scale(1.5);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75), 0 4px 12px rgba(0, 0, 0, 0.5);
+  transition-delay: 0.05s;
+}
+
+.netflix-page:not(.keyboard-nav-active) .netflix-card:hover {
+  transform: scale(1.5);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75), 0 4px 12px rgba(0, 0, 0, 0.5);
+  transition-delay: 0.45s;
+}
+
+/* Collapse back quickly when the pointer leaves */
+.netflix-page:not(.keyboard-nav-active) .netflix-card {
+  transition-delay: 0.1s;
+}
+
+/* shortcut: edge handling is DOM first/last only, not first VISIBLE
+   card after scrolling; upgrade to JS origin tracking if it bothers */
+.netflix-grid > .netflix-card:first-child,
+.netflix-grid > .top10-item:first-child .netflix-card {
+  transform-origin: left center;
+}
+
+.netflix-grid > .netflix-card:last-child,
+.netflix-grid > .top10-item:last-child .netflix-card {
+  transform-origin: right center;
+}
+
+/* Panel reveal waits for the popper on hover */
+.netflix-page:not(.keyboard-nav-active) .netflix-card:hover .netflix-card-panel {
+  transition-delay: 0.5s;
+}
+
+/* Panel contents sized for the 1.5x state (they render scaled) */
+.netflix-card-panel {
+  padding: 9px 10px 11px;
+  gap: 6px;
+  border-radius: 0 0 6px 6px;
+}
+
+.netflix-card-panel-title {
+  color: #fff;
+  font-size: 0.72rem;
+  font-weight: 700;
+  line-height: 1.2;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.netflix-card-panel-meta {
+  gap: 7px;
+}
+
+.netflix-card-match {
+  font-size: 0.6rem;
+}
+
+.netflix-card-panel-subtitle {
+  font-size: 0.58rem;
+}
+
+.netflix-card-panel-tags {
+  font-size: 0.56rem;
+  gap: 3px;
+}
+
+.card-btn {
+  width: 24px;
+  height: 24px;
+  border-width: 1.5px;
+}
+
+.card-btn svg {
+  width: 12px;
+  height: 12px;
+}
+
+/* Room for the bigger popper: grow the scrollport, pull the next
+   section back up so the visual rhythm stays the same (60px gap). */
+.netflix-grid {
+  padding-top: 60px;
+  padding-bottom: 290px;
+}
+
+.netflix-row {
+  margin-bottom: -230px;
+}
+
+.row-paddle {
+  top: 60px;
+  bottom: 290px;
+}
+
+/* Mobile: no hover, keep the old modest behavior and spacing */
+@media (max-width: 768px) {
+  .netflix-grid {
+    padding-top: 15px;
+    padding-bottom: 40px;
+  }
+
+  .netflix-row {
+    margin-bottom: 0;
+  }
+
+  .row-paddle {
+    top: 15px;
+    bottom: 40px;
+  }
+
+  .netflix-card.highlighted,
+  .netflix-card.active,
+  .netflix-page:not(.keyboard-nav-active) .netflix-card:hover {
+    transform: scale(1.05);
+    transition-delay: 0s;
+  }
+}

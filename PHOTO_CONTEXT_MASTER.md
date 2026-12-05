@@ -2,7 +2,7 @@
 
 **Last Updated:** December 5, 2026
 **Total Photos:** 300+ photos across all directories
-**Newly Added (Needs Context):** 2 photos (December 5, context complete) + 14 photos (August 18) + 10 videos (August 8) + 10 photos (August 8) + 7 photos (August 7) + 50 photos (February 2)
+**Newly Added (Needs Context):** 59 photos (December 5) + 2 photos (December 5, context complete) + 14 photos (August 18) + 10 videos (August 8) + 10 photos (August 8) + 7 photos (August 7) + 50 photos (February 2)
 
 This is the single source of truth for ALL photo contexts across the entire website.
 
@@ -432,6 +432,41 @@ Add `{pos:X}` after the context, where X is 1-10.
 - `basketball-to-code.jpg` - **MISSING** - Cover for "How semi-pro basketball prepared me for startup life" {pos:5}
 - `coffee-culture-and-creativity.jpg` - **MISSING** - Cover for "Why I only drink coffee from 3fe" {pos:5}
 - `teaching-in-the-ai-age.jpg` - **MISSING** - Cover for "Unpopular opinion: AI is already better than some teachers" {pos:5}
+
+---
+
+## 🆕 NEWLY ADDED PHOTOS - DECEMBER 5, 2026 - BIG BATCH (59 photos)
+
+**Source:** everything photo-like added to ~/Downloads since the Aug 21 import. HEICs converted to JPG, files over ~2.5MB downscaled to 2400px. Skipped (not photos): ~60 Oisín mascot renders, exa-01..08 product screenshots, CTA/tent-card/business-card graphics, ChatGPT-generated images, AIA_* award graphics, phone-screenshot series (IMG_4071/4080-4086/5237-5262, Screenshot *.png), contact sheets, crunched-* internal awards, misc junk (image.png, ttts.jpeg etc.). Removed after preview: a sponsorship pricing screenshot and a petrol receipt photo. Say the word to include any of these.
+
+### AI Awards night & podcast (17 Nov)
+- `AI-awards-winner.jpg` - Official stage photo variant, tighter frame - **NEEDS CONTEXT** {pos:6}
+- `174e808a-d301-4832-8778-55c6e4c318e0.JPG` - Candid of the award handover on stage - **NEEDS CONTEXT** {pos:6}
+- `c6ecf5da-6b0f-4d44-af57-f7e3c1757577.JPG` - Second candid of the handover - **NEEDS CONTEXT** {pos:6}
+- `IMG_0553.jpg` / `IMG_0554.jpg` / `IMG_0556.jpg` - Wide two-person shots on the AI Awards podcast set - **NEEDS CONTEXT** {pos:5}
+
+### Events & speaking
+- `FutureHack-119/120/121/122/123/124/125/126/127/139/148/149.jpg` - 12 pro shots presenting Examinaite at FutureHack (CAO points calculator slide visible) - **NEEDS CONTEXT** {pos:6}
+- `IMG_6320.jpg` - Pitching Examinaite on stage ("people on Mars... two-hour school days" slide) - **NEEDS CONTEXT** {pos:6}
+- `IMG_5055.jpg` - Classroom selfie with a big cheering class - **NEEDS CONTEXT** {pos:6}
+- `5ee8fdb1-9e97-4174-addf-ceedbaaa3396.JPG` - Office selfie, three lads in Examinaite tees - **NEEDS CONTEXT** {pos:6}
+
+### Personal (your filenames kept)
+- `baddies-only.JPG`, `babys-first-bball-game.jpeg`, `coffee-lid1.JPG`, `coffee-lid2.JPG`, `fav-mirror.jpeg`, `gavin-golden-gate-bridge-san-francisco.JPG`, `get-a-room.JPG`, `giz-a-lick.JPG`, `halloween.JPG`, `happy-bday-zhenya.JPG`, `latte-art2.JPG`, `lovely-guinness.jpeg`, `marys-engagement-party.JPG`, `mugshot.jpeg`, `my-dad-is-faster-than-yours.JPG`, `new-bike.jpeg`, `new-whip.jpeg`, `new-whips.jpeg`, `nice-guys.JPG`, `openai.jpeg`, `phil.WEBP`, `phils-son.JPG`, `repping-templeogued3.jpeg`, `smore.JPG`, `squad.jpeg`, `teamavatar.JPG`, `templeogued3-on-tour.jpeg`, `the-bride-to-be.JPG`, `tough.jpeg`, `two-divas.JPG`, `whatalegend.JPG`, `winner-winner-dad.JPG`, `yipyip.jpeg` - all **NEEDS CONTEXT** {pos:5}
+- `IMG_5709.jpg` - "THE WARRIORS BLEW A 3-1 LEAD" doormat - **NEEDS CONTEXT** {pos:5}
+
+### US manufacturing trip (Annora?) - say "skip" and these go
+- `IMG_0823/0824/0825/0826/0827/0828/0829.jpg` - Empty machine-shop/CNC workshop interiors - **NEEDS CONTEXT** {pos:5}
+- `IMG_5711.jpg` / `IMG_5712.jpg` - Two more from the same workshop - **NEEDS CONTEXT** {pos:5}
+- `IMG_0834/0835/0836.jpg` - Matching-jacket selfies in a US office - **NEEDS CONTEXT** {pos:6}
+
+### Product material (kept because you said everything; flag if unwanted)
+- `IMG_4072.jpg` / `IMG_4073.jpg` - Examinaite app question + feedback screenshots - **NEEDS CONTEXT** {pos:8}
+- `IMG_4074.jpg` - App Store listing, No.12 in Education - **NEEDS CONTEXT** {pos:8}
+- `IMG_3310.jpg` - Handwritten maths answer page (grading demo) - **NEEDS CONTEXT** {pos:5}
+- `IMG_5221.jpg` / `IMG_5222.jpg` - Handwritten student feedback notebook pages - **NEEDS CONTEXT** {pos:5}
+- `WhatsApp-Image-2026-08-06-at-17.08.35.jpeg` - Examinaite Maths checklist flyer - **NEEDS CONTEXT** {pos:5}
+- `WhatsApp-Image-2026-09-07-at-16.42.28.jpeg` - First Bell + Examinaite poster designs - **NEEDS CONTEXT** {pos:5}
 
 ---
 

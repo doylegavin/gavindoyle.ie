@@ -45,3 +45,6 @@ next-env.d.ts
 
 # Raw video imports (HEVC .MOV) — convert to web MP4 before shipping
 /public/videos/
+
+# before/after comparison shots (local only)
+/screenshots/

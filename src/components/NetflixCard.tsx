@@ -136,8 +136,6 @@ const NetflixCard = forwardRef<HTMLDivElement, NetflixCardProps>(({
             style={{ objectFit: 'cover', objectPosition: `center ${positionPercent}%` }}
           />
           <span className="netflix-card-logo" aria-hidden="true">G</span>
-          <div className="netflix-card-scrim" aria-hidden="true" />
-          <span className="netflix-card-name">{title}</span>
         </div>
 
         {/* Slide-up info panel (hover / keyboard focus) */}
@@ -173,6 +171,7 @@ const NetflixCard = forwardRef<HTMLDivElement, NetflixCardProps>(({
               <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2.5"><path d="M6 9l6 6 6-6" strokeLinecap="round" strokeLinejoin="round" /></svg>
             </button>
           </div>
+          <span className="netflix-card-panel-title">{title}</span>
           <div className="netflix-card-panel-meta">
             <span className="netflix-card-match">{match}% Match</span>
             {subtitle && <span className="netflix-card-panel-subtitle">{subtitle}</span>}
