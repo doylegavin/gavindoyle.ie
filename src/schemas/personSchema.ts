@@ -9,7 +9,7 @@ export const gavinDoylePersonSchema = {
       "@id": "https://gavindoyle.ie/#gavin-doyle",
       "name": "Gavin Doyle",
       "alternateName": ["Gav", "Gavinthecraic"],
-      "description": "Irish educator-turned-founder and software developer. After 7 years teaching PE and Mathematics, founded Examinaite, an AI-powered Leaving Certificate revision platform serving 2,000+ students.",
+      "description": "Irish educator-turned-founder and software developer. After 7 years teaching PE and Mathematics, founded Examinaite, an AI-powered exam preparation platform used by thousands of students across 90% of Irish secondary schools. Winner of three AI Awards 2026.",
       "url": "https://gavindoyle.ie/",
       "image": {
         "@type": "ImageObject",
@@ -23,6 +23,17 @@ export const gavinDoylePersonSchema = {
       "worksFor": {
         "@id": "https://gavindoyle.ie/#examinaite"
       },
+      "affiliation": {
+        "@type": "Organization",
+        "name": "Annora",
+        "url": "https://annora.ai",
+        "description": "Irish AI start-up where Gavin Doyle is Chief Marketing Officer"
+      },
+      "award": [
+        "AI Awards 2026 - Best Application of AI in the Public Sector (Examinaite)",
+        "AI Awards 2026 - Best Application of AI to Achieve Social Good (Examinaite)",
+        "AI Awards 2026 - Best Application of AI in a Startup (Annora)"
+      ],
       "nationality": "Irish",
       "homeLocation": "Dublin, Ireland",
       "knowsLanguage": ["en-IE", "ga-IE"],

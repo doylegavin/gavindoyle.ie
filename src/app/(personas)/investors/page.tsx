@@ -22,7 +22,7 @@ export default function InvestorsPage() {
           parts="Series A"
           badge="Limited Series"
           ratingFlag="Series A"
-          meta={["EdTech", "AI/ML", "SaaS", "$2M Round"]}
+          meta={["3x AI Award Winner 2026", "EdTech", "AI/ML", "$2M Round"]}
           primaryCta={{ text: 'Pitch Me', href: 'mailto:doyle.d.gavin@gmail.com' }}
           secondaryCta={{ text: 'More Info', href: '/about' }}
         />
@@ -93,6 +93,14 @@ export default function InvestorsPage() {
 
         {/* Press & Media Coverage */}
         <NavSection title="Press & Media Coverage">
+          <NetflixCard
+            title="AI Awards 2026: Three Wins"
+            subtitle="Ireland's national AI awards"
+            description="Examinaite won Best Application of AI in the Public Sector and Best Application of AI to Achieve Social Good, beating finalists that included the HSE. Annora, where Gavin is CMO, won Best Application of AI in a Startup."
+            imageUrl="/images/AIAwards2026-stage.jpeg"
+            tags={["AI Awards", "3 Wins", "2026"]}
+            imagePosition={6}
+          />
           <NetflixCard
             title="The Future of Education: It's Weirder Than You Think!"
             subtitle="National Education Show keynote"

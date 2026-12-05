@@ -23,7 +23,17 @@ export const personSchema = {
     "name": "Examinaite",
     "url": "https://examinaite.ie"
   },
-  "description": "Irish educator-turned-founder and software developer. After 7 years teaching PE and Mathematics, founded Examinaite, an AI-powered Leaving Certificate revision platform serving 2,000+ students.",
+  "description": "Irish educator-turned-founder and software developer. After 7 years teaching PE and Mathematics, founded Examinaite, an AI-powered exam preparation platform used by thousands of students across 90% of Irish secondary schools. Winner of three AI Awards 2026.",
+  "affiliation": {
+    "@type": "Organization",
+    "name": "Annora",
+    "url": "https://annora.ai"
+  },
+  "award": [
+    "AI Awards 2026 - Best Application of AI in the Public Sector (Examinaite)",
+    "AI Awards 2026 - Best Application of AI to Achieve Social Good (Examinaite)",
+    "AI Awards 2026 - Best Application of AI in a Startup (Annora)"
+  ],
   "url": "https://gavindoyle.ie",
   "image": "https://gavindoyle.ie/images/personas/employers/headshot-full-smile.jpg",
   "sameAs": [

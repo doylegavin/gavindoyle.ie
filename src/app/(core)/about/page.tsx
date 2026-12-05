@@ -19,7 +19,7 @@ export default function AboutPage() {
         imageUrl="/images/400A6936.jpg"
         imagePosition={6}
         seriesLabel="Documentary"
-        badge="The Full Story"
+        badge="3x AI Award Winner 2026"
         ratingFlag="Based on True Events"
         match="100% Match"
         year="Dublin"
@@ -34,7 +34,7 @@ export default function AboutPage() {
           <section className="bio-section">
             <h2>About</h2>
             <p>
-              I&apos;m an Irish educator-turned-founder and software developer based in Dublin. After spending 7 years teaching PE and Mathematics in secondary schools, I founded <a href="https://examinaite.ie/" target="_blank" rel="noopener noreferrer">Examinaite</a>, an AI-powered Leaving Certificate revision platform that has served over 2,000 students.
+              I&apos;m an Irish educator-turned-founder and software developer based in Dublin. After spending 7 years teaching PE and Mathematics in secondary schools, I founded <a href="https://examinaite.ie/" target="_blank" rel="noopener noreferrer">Examinaite</a>, an AI-powered exam preparation platform now used by thousands of students across 90% of Irish secondary schools. At the AI Awards 2026, Ireland&apos;s national AI awards, Examinaite won Best Application of AI in the Public Sector and Best Application of AI to Achieve Social Good — and <a href="https://annora.ai" target="_blank" rel="noopener noreferrer">Annora</a>, the Irish AI start-up where I&apos;m Chief Marketing Officer, won Best Application of AI in a Startup.
             </p>
             <p>
               My journey from the classroom to tech entrepreneurship was driven by a simple observation: students needed better, more personalized tools to succeed in high-stakes exams. I taught myself full-stack development and built Examinaite to provide adaptive, AI-powered revision that actually works. The platform combines my teaching experience with modern technology to deliver personalized exam preparation at scale.
@@ -66,6 +66,11 @@ export default function AboutPage() {
           <section className="recognition-section">
             <h2>Recognition &amp; Achievements</h2>
             <ul>
+              <li><strong>AI Awards 2026 - Best Application of AI in the Public Sector</strong> - Won with Examinaite, against finalists including the HSE</li>
+              <li><strong>AI Awards 2026 - Best Application of AI to Achieve Social Good</strong> - Won with Examinaite</li>
+              <li><strong>AI Awards 2026 - Best Application of AI in a Startup</strong> - Won with Annora, where I&apos;m Chief Marketing Officer</li>
+              <li><strong>GPTZero Ambassador</strong> - Certified to train teachers on AI in the classroom</li>
+              <li><strong>Patch Mentor</strong> - Mentor on the Patch programme for young founders</li>
               <li><strong>Enterprise Ireland New Frontiers Phase 2</strong> - Selected for Ireland&apos;s premier startup acceleration program</li>
               <li><strong>The Pitch UK Finalist</strong> - Top 8 from over 1,000 applications, pitched at Amazon HQ London</li>
               <li><strong>National AI Challenge Finalist</strong> - Ireland&apos;s largest hackathon, presented GlórAI innovation</li>

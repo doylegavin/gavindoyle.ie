@@ -57,14 +57,14 @@ export default function EmployersPage() {
         <Billboard
           title="Gavin Doyle"
           tagline="Full-Stack Developer & Founder"
-          description="Self-taught developer with production experience. Built Examinaite to 1,000+ users in 3 months, Enterprise Ireland New Frontiers Phase 2, 7+ years teaching experience. Modern stack: Next.js, TypeScript, PostgreSQL - 95+ Lighthouse scores across all projects."
+          description="Self-taught developer and 3x AI Award winner 2026. Built Examinaite into a platform used in 90% of Irish secondary schools, top 10 on the App Store on launch day. CMO at Annora. Modern stack: Next.js, TypeScript, PostgreSQL - 95+ Lighthouse scores across all projects."
           imageUrl="/images/NES1.jpg"
           imagePosition={5}
           contentAlign="right"
           match="100% Match"
           year="2026"
           parts="7 Years Experience"
-          badge="Critically Acclaimed"
+          badge="3x AI Award Winner 2026"
           ratingFlag="Hire Me"
           meta={["Next.js", "TypeScript", "PostgreSQL", "Freelance: 1 day/week"]}
           primaryCta={{ text: 'View CV', href: '/cv/Gavin_Doyle_CV.pdf' }}
@@ -72,6 +72,25 @@ export default function EmployersPage() {
         />
 
         {/* National Education Show Keynote */}
+        <NavSection title="AI Awards 2026 — Three Wins">
+          <NetflixCard
+            title="On Stage at the AI Awards"
+            subtitle="Two wins for Examinaite"
+            description="Accepting at the AI Awards 2026, Ireland's national AI awards. Examinaite won Best Application of AI in the Public Sector and Best Application of AI to Achieve Social Good — against finalists that included the HSE."
+            imageUrl="/images/AIAwards2026-stage.jpeg"
+            tags={["AI Awards 2026", "Public Sector", "Social Good"]}
+            imagePosition={6}
+          />
+          <NetflixCard
+            title="The AI Awards Podcast"
+            subtitle="Plus one for Annora"
+            description="On the AI Awards podcast set. Annora, where I'm Chief Marketing Officer, won Best Application of AI in a Startup the same night — three awards, one night."
+            imageUrl="/images/AIAwards2026-podcast.jpg"
+            tags={["Podcast", "Annora", "CMO"]}
+            imagePosition={5}
+          />
+        </NavSection>
+
         <NavSection title="Keynote: The National Education Show">
           <NetflixCard
             title="The Future of Education: It's Weirder Than You Think!"

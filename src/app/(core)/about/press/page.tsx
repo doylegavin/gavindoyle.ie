@@ -19,6 +19,17 @@ export default function PressPage() {
 
             <article className="press-article featured">
               <div className="press-meta">
+                <span className="press-outlet">AI Awards 2026 — AI Ireland</span>
+                <time dateTime="2026-11-17">November 17, 2026</time>
+              </div>
+              <h3>Three wins at Ireland&apos;s AI Awards 2026</h3>
+              <p className="press-excerpt">
+                Examinaite won Best Application of AI in the Public Sector and Best Application of AI to Achieve Social Good, against finalists that included the HSE. Annora, where Gavin is Chief Marketing Officer, won Best Application of AI in a Startup. Three awards, one night, two and a half years after his first line of code.
+              </p>
+            </article>
+
+            <article className="press-article featured">
+              <div className="press-meta">
                 <span className="press-outlet">Irish Independent</span>
                 <time dateTime="2026-01-27">January 27, 2026</time>
               </div>

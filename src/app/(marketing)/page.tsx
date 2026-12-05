@@ -215,7 +215,7 @@ export default function Home() {
               <div className="about-hero">
                 <div className="about-text-intro">
                   <p className="lead">
-                    Irish educator-turned-founder building the future of education technology. After 7 years teaching Mathematics and PE in secondary schools, I founded <a href="https://examinaite.ie/" target="_blank" rel="noopener noreferrer">Examinaite</a>, an AI-powered Leaving Certificate revision platform that has served over 2,000 students.
+                    Irish educator-turned-founder building the future of education technology. After 7 years teaching Mathematics and PE in secondary schools, I founded <a href="https://examinaite.ie/" target="_blank" rel="noopener noreferrer">Examinaite</a>, an AI-powered exam preparation platform now used by thousands of students across 90% of Irish secondary schools — winner of two AI Awards 2026, Ireland&apos;s national AI awards.
                   </p>
 
                   <p>
@@ -244,6 +244,7 @@ export default function Home() {
                 <div className="achievements">
                   <h3>Recognition & Achievements</h3>
                   <ul>
+                    <li><strong>AI Awards 2026 - Three Wins</strong> - Examinaite won Best Application of AI in the Public Sector and Best Application of AI to Achieve Social Good; Annora, where Gavin is CMO, won Best Application of AI in a Startup</li>
                     <li><strong>Enterprise Ireland New Frontiers Phase 2</strong> - Selected for Ireland&apos;s premier startup acceleration program</li>
                     <li><strong>The Pitch UK Finalist</strong> - Top 8 from over 1,000 applications, pitched at Amazon HQ London</li>
                     <li><strong>National AI Challenge Finalist</strong> - Ireland&apos;s largest hackathon, presented GlórAI innovation</li>

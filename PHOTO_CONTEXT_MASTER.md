@@ -1,8 +1,8 @@
 # 📸 PHOTO CONTEXT MASTER - Complete Photo Inventory & Context
 
-**Last Updated:** August 18, 2026
+**Last Updated:** December 5, 2026
 **Total Photos:** 300+ photos across all directories
-**Newly Added (Needs Context):** 14 photos (August 18) + 10 videos (August 8) + 10 photos (August 8) + 7 photos (August 7) + 50 photos (February 2)
+**Newly Added (Needs Context):** 2 photos (December 5, context complete) + 14 photos (August 18) + 10 videos (August 8) + 10 photos (August 8) + 7 photos (August 7) + 50 photos (February 2)
 
 This is the single source of truth for ALL photo contexts across the entire website.
 
@@ -432,6 +432,17 @@ Add `{pos:X}` after the context, where X is 1-10.
 - `basketball-to-code.jpg` - **MISSING** - Cover for "How semi-pro basketball prepared me for startup life" {pos:5}
 - `coffee-culture-and-creativity.jpg` - **MISSING** - Cover for "Why I only drink coffee from 3fe" {pos:5}
 - `teaching-in-the-ai-age.jpg` - **MISSING** - Cover for "Unpopular opinion: AI is already better than some teachers" {pos:5}
+
+---
+
+## 🏆 NEWLY ADDED PHOTOS - DECEMBER 5, 2026 - AI AWARDS 2026 (2 photos)
+
+**Source:** Downloads (press release batch, Dec 4). Context taken from the AI Awards 2026 press release — no input needed unless you want different captions.
+
+- `AIAwards2026-stage.jpeg` - Accepting on stage at the AI Awards 2026 (17 Nov, Radisson Blu Royal Hotel, Dublin). Examinaite won Best Application of AI in the Public Sector and Best Application of AI to Achieve Social Good; Annora won Best Application of AI in a Startup. Used on employers + investors pages. {pos:6}
+- `AIAwards2026-podcast.jpg` - On the AI Awards podcast set (#AIAWARDSIRL). Used on employers page. {pos:5}
+
+**Not imported:** the press release PDF (still a draft — Patrick's quote marked "to come") and IMG_6306.jpg (Oisín notification screenshots — Examinaite marketing, not site material).
 
 ---
 
