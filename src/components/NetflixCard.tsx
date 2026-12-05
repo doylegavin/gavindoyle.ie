@@ -132,8 +132,9 @@ const NetflixCard = forwardRef<HTMLDivElement, NetflixCardProps>(({
             src={imageUrl}
             alt={title}
             fill
-            sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
+            sizes="(max-width: 768px) 78vw, (max-width: 1024px) 33vw, 25vw"
             style={{ objectFit: 'cover', objectPosition: `center ${positionPercent}%` }}
+            draggable={false}
           />
           <span className="netflix-card-logo" aria-hidden="true">G</span>
         </div>
@@ -189,7 +190,19 @@ const NetflixCard = forwardRef<HTMLDivElement, NetflixCardProps>(({
       {/* Jumbo modal */}
       {isModalOpen && (
         <div className="netflix-modal-overlay" onClick={closeModal}>
-          <div className="netflix-modal" onClick={(e) => e.stopPropagation()}>
+          <div
+            className="netflix-modal"
+            onClick={(e) => {
+              e.stopPropagation();
+              // Touch devices: a tap anywhere (except a link) closes the view
+              if (
+                window.matchMedia('(hover: none)').matches &&
+                !(e.target as HTMLElement).closest('a, button')
+              ) {
+                closeModal();
+              }
+            }}
+          >
             <button
               className="netflix-modal-close"
               onClick={closeModal}

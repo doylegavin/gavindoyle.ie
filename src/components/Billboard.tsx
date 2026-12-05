@@ -25,6 +25,10 @@ interface BillboardProps {
   seriesLabel?: string;
   /** Put the text block on the right when the photo's subject is on the left */
   contentAlign?: 'left' | 'right';
+  /** CSS object-position for the desktop crop, e.g. "center 30%". Overrides imagePosition. */
+  focalDesktop?: string;
+  /** CSS object-position for the mobile 4:5 crop. Defaults to focalDesktop. */
+  focalMobile?: string;
   /** Green match percentage, e.g. "98% Match" */
   match?: string;
   year?: string;
@@ -45,12 +49,16 @@ export default function Billboard({
   secondaryCta,
   seriesLabel = 'Series',
   contentAlign = 'left',
+  focalDesktop,
+  focalMobile,
   match,
   year,
   parts,
 }: BillboardProps) {
   const clamped = Math.max(1, Math.min(10, imagePosition));
   const positionPercent = ((10 - clamped) / 9) * 100;
+  const desktopFocal = focalDesktop ?? `center ${positionPercent}%`;
+  const mobileFocal = focalMobile ?? desktopFocal;
 
   const isExternal = (href: string) => /^(https?:|mailto:)/.test(href);
 
@@ -82,7 +90,11 @@ export default function Billboard({
   };
 
   return (
-    <section className={`billboard ${contentAlign === 'right' ? 'billboard-right' : ''}`} aria-label={title}>
+    <section
+      className={`billboard ${contentAlign === 'right' ? 'billboard-right' : ''}`}
+      aria-label={title}
+      style={{ '--bb-focal': desktopFocal, '--bb-focal-m': mobileFocal } as React.CSSProperties}
+    >
       <div className="billboard-image">
         <Image
           src={imageUrl}
@@ -90,7 +102,8 @@ export default function Billboard({
           fill
           priority
           sizes="100vw"
-          style={{ objectFit: 'cover', objectPosition: `center ${positionPercent}%` }}
+          style={{ objectFit: 'cover' }}
+          className="billboard-img"
         />
       </div>
       <div className="billboard-vignette" aria-hidden="true" />

@@ -3257,3 +3257,188 @@ a.channel-tile:hover::before {
     transition-delay: 0s;
   }
 }
+
+/* ============================================================
+   MOBILE OVERHAUL — Dec 2026
+   Desktop keeps the full-bleed hero and hover popper. Touch
+   devices get: photo-first hero, native snap rows, no popper,
+   full-screen tap view, tight row spacing, safe-area padding.
+   ============================================================ */
+
+/* Focal-point crops (set per page in src/data/heroes.ts) */
+.billboard .billboard-img {
+  object-position: var(--bb-focal, center 50%);
+}
+
+/* ---------- Touch devices: kill the hover popper entirely ---------- */
+@media (hover: none), (pointer: coarse) {
+  .netflix-card,
+  .netflix-page:not(.keyboard-nav-active) .netflix-card:hover,
+  .netflix-card.highlighted,
+  .netflix-card.active {
+    transform: none !important;
+    box-shadow: none !important;
+    transition: none !important;
+  }
+
+  .netflix-card-panel {
+    display: none !important;
+  }
+
+  .netflix-card.active::before,
+  .netflix-card:focus-visible::before {
+    display: none !important;
+  }
+
+  /* Images must not be draggable or selectable */
+  .netflix-card img,
+  .billboard img {
+    -webkit-user-drag: none;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+
+  /* Rows: native horizontal swipe, card-by-card snap, page scrolls vertically */
+  .netflix-grid {
+    padding: 0 16px 4px;
+    gap: 10px;
+    margin: 0;
+    scroll-snap-type: x mandatory;
+    overscroll-behavior-x: contain;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .netflix-grid .netflix-card,
+  .netflix-grid-small .netflix-card,
+  .netflix-grid-medium .netflix-card,
+  .netflix-grid-large .netflix-card {
+    scroll-snap-align: start;
+    scroll-margin-left: 16px;
+    /* 78vw leaves the next card peeking so people know to swipe */
+    width: 78vw;
+    max-width: 320px;
+  }
+
+  .netflix-row {
+    margin-bottom: 0;
+  }
+
+  .netflix-section {
+    margin: 28px 0;
+  }
+
+  /* Heading lines up with the first card's left edge */
+  .netflix-section-title {
+    padding: 0 16px;
+    margin-bottom: 10px;
+    font-size: 1.15rem;
+  }
+
+  .row-paddle {
+    display: none;
+  }
+
+  .top10-item .netflix-card {
+    width: 64vw;
+  }
+
+  .top10-number {
+    font-size: 84px;
+    -webkit-text-stroke-width: 2px;
+    margin-bottom: 0;
+    margin-right: -12px;
+  }
+
+  /* Full-screen photo view on tap (reuses the card modal) */
+  .netflix-modal-overlay {
+    padding: 0;
+  }
+
+  .netflix-modal {
+    max-width: none;
+    width: 100%;
+    height: 100dvh;
+    max-height: 100dvh;
+    border-radius: 0;
+  }
+
+  .netflix-modal-hero {
+    aspect-ratio: auto;
+    height: 56dvh;
+    max-height: none;
+  }
+
+  .netflix-modal-body {
+    grid-template-columns: 1fr;
+    gap: 14px;
+    padding: 14px 20px calc(28px + env(safe-area-inset-bottom));
+  }
+
+  .netflix-modal-close {
+    top: calc(12px + env(safe-area-inset-top));
+  }
+}
+
+/* ---------- Small screens: photo-first hero, no text over the photo ---------- */
+@media (max-width: 768px) {
+  .netflix-page {
+    padding: 0 0 calc(24px + env(safe-area-inset-bottom));
+  }
+
+  .billboard {
+    display: flex;
+    flex-direction: column;
+    height: auto;
+    min-height: 0;
+    max-height: none;
+    margin: 0 0 8px;
+    width: 100%;
+  }
+
+  .billboard-image {
+    position: relative;
+    inset: auto;
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    max-height: 72vh;
+  }
+
+  .billboard .billboard-img {
+    object-position: var(--bb-focal-m, var(--bb-focal, center 40%));
+  }
+
+  /* Photo stays uncovered: no vignette, no overlay */
+  .billboard-vignette {
+    display: none;
+  }
+
+  .billboard-fade {
+    height: 18%;
+  }
+
+  .billboard-content,
+  .billboard-right .billboard-content {
+    position: static;
+    max-width: none;
+    align-items: flex-start;
+    text-align: left;
+    padding: 16px 16px 4px;
+    gap: 12px;
+  }
+
+  /* Intro shown in full — no ellipsis */
+  .billboard-desc {
+    display: block;
+    -webkit-line-clamp: unset;
+    overflow: visible;
+    font-size: 0.95rem;
+  }
+
+  .billboard-title {
+    font-size: clamp(2.2rem, 10vw, 3rem);
+  }
+
+  .billboard-rating {
+    display: none;
+  }
+}
