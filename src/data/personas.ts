@@ -2,16 +2,22 @@ export interface PersonaInfo {
   slug: string;
   name: string;
   avatar: string;
+  /** Where the profile links to. Defaults to /<slug>. */
+  href?: string;
 }
 
 export const PERSONAS: PersonaInfo[] = [
-  { slug: 'employers', name: 'Employers', avatar: '/images/profiles/employers.png' },
+  { slug: 'professionals', name: 'Professionals', avatar: '/images/profiles/employers.png' },
   { slug: 'fans', name: 'Fans', avatar: '/images/profiles/fans.png' },
-  { slug: 'suitors', name: 'Suitors', avatar: '/images/profiles/suitors.png' },
-  { slug: 'curious', name: 'Stalkers', avatar: '/images/profiles/curious.png' },
-  { slug: 'techies', name: 'Techies', avatar: '/images/profiles/engineers.png' },
-  { slug: 'investors', name: 'Investors', avatar: '/images/profiles/investors.png' },
+  { slug: 'friends', name: 'Friends', avatar: '/images/profiles/engineers.png' },
+  { slug: 'my-mam', name: 'My Mam', avatar: '/images/profiles/suitors.png' },
+  { slug: 'curious', name: 'Curious Stalkers', avatar: '/images/profiles/curious.png' },
+  { slug: 'bots', name: 'Bots', avatar: '/images/profiles/bots.png', href: '/llms.txt' },
 ];
+
+export function personaHref(p: PersonaInfo): string {
+  return p.href ?? `/${p.slug}`;
+}
 
 /** General profile used on shared pages (blog, gallery, about, contact). */
 export const GENERAL_PERSONA: PersonaInfo = {

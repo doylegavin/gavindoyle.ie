@@ -3442,3 +3442,156 @@ a.channel-tile:hover::before {
     display: none;
   }
 }
+
+/* ---------- Friends form, tech-stack strip, Mam note ---------- */
+.friend-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  max-width: 560px;
+  margin: 0 40px;
+  background: #181818;
+  border: 1px solid #272727;
+  border-radius: 8px;
+  padding: 24px;
+}
+
+.friend-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  color: #e5e5e5;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.friend-form input[type='text'],
+.friend-form input[type='email'],
+.friend-form textarea {
+  background: #0f0f0f;
+  border: 1px solid #333;
+  border-radius: 4px;
+  color: #fff;
+  padding: 12px;
+  font-size: 1rem;
+  font-weight: 400;
+}
+
+.friend-form input:focus,
+.friend-form textarea:focus {
+  outline: 2px solid #e50914;
+  border-color: transparent;
+}
+
+.friend-form input[type='file'] {
+  color: #b3b3b3;
+  font-weight: 400;
+}
+
+.friend-form-files {
+  color: #46d369;
+  font-size: 0.8rem;
+  font-weight: 400;
+}
+
+.friend-form-consent {
+  flex-direction: row !important;
+  align-items: flex-start;
+  gap: 10px !important;
+  font-weight: 400 !important;
+  color: #b3b3b3 !important;
+  font-size: 0.85rem !important;
+}
+
+.friend-form-consent input {
+  margin-top: 3px;
+  accent-color: #e50914;
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+
+.friend-form button {
+  border: none;
+  cursor: pointer;
+  align-self: flex-start;
+}
+
+.friend-form button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.friend-form-error {
+  color: #e50914;
+  font-size: 0.9rem;
+  margin: 0;
+}
+
+.friend-form-done {
+  color: #e5e5e5;
+  font-size: 1.05rem;
+}
+
+.friend-form-hp {
+  position: absolute !important;
+  left: -9999px !important;
+  height: 0;
+  width: 0;
+  opacity: 0;
+}
+
+.stack-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 0 40px;
+}
+
+.stack-strip span {
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 4px;
+  padding: 8px 16px;
+  color: #fff;
+  font-size: 1rem;
+  background: #181818;
+}
+
+.stack-note {
+  color: #b3b3b3;
+  padding: 14px 40px 0;
+  max-width: 640px;
+  line-height: 1.6;
+}
+
+.mam-note {
+  margin: 0 40px;
+  max-width: 640px;
+  background: #181818;
+  border-left: 4px solid #e50914;
+  border-radius: 0 8px 8px 0;
+  padding: 24px 28px;
+  color: #e5e5e5;
+  line-height: 1.8;
+  font-size: 1.05rem;
+}
+
+.mam-note-placeholder {
+  color: #e50914;
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+@media (max-width: 768px) {
+  .friend-form,
+  .mam-note {
+    margin: 0 16px;
+  }
+
+  .stack-strip,
+  .stack-note {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+}
