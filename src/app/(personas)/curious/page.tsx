@@ -19,7 +19,7 @@ export default function CuriousPage() {
           imagePosition={7}
           match="100% Match"
           year="2026"
-          parts="26 Seasons"
+          parts="28 Seasons"
           badge="Trending Now"
           ratingFlag="Unfiltered"
           meta={["Everything", "Real Gavin", "Rabbit Hole"]}

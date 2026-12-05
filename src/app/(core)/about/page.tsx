@@ -15,7 +15,7 @@ export default function AboutPage() {
       <Billboard
         title="Gavin Doyle"
         tagline="Founder & CEO of Examinaite | Educator-Turned-Technologist"
-        description="Irish educator-turned-founder based in Dublin. 7 years teaching PE and Mathematics, then taught himself to code and built an AI revision platform serving 2,000+ students."
+        description="Irish educator-turned-founder based in Dublin. 7 years teaching PE and Mathematics, then taught himself to code and built an AI exam preparation platform used by thousands of students across 90% of Irish secondary schools."
         imageUrl="/images/400A6936.jpg"
         imagePosition={6}
         seriesLabel="Documentary"
@@ -23,7 +23,7 @@ export default function AboutPage() {
         ratingFlag="Based on True Events"
         match="100% Match"
         year="Dublin"
-        parts="27 Seasons"
+        parts="28 Seasons"
         primaryCta={{ text: 'Get In Touch', href: '/contact' }}
         secondaryCta={{ text: 'Press & Media', href: '/about/press' }}
       />

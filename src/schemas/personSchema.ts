@@ -1,3 +1,4 @@
+import { BIO_DESCRIPTION } from '@/data/facts';
 // Comprehensive Schema for Gavin Doyle
 // Following Google Knowledge Panel best practices with Wikidata integration
 
@@ -9,7 +10,7 @@ export const gavinDoylePersonSchema = {
       "@id": "https://gavindoyle.ie/#gavin-doyle",
       "name": "Gavin Doyle",
       "alternateName": ["Gav", "Gavinthecraic"],
-      "description": "Irish educator-turned-founder and software developer. After 7 years teaching PE and Mathematics, founded Examinaite, an AI-powered exam preparation platform used by thousands of students across 90% of Irish secondary schools. Winner of three AI Awards 2026.",
+      "description": BIO_DESCRIPTION,
       "url": "https://gavindoyle.ie/",
       "image": {
         "@type": "ImageObject",
@@ -19,7 +20,7 @@ export const gavinDoylePersonSchema = {
         "width": 1200,
         "height": 1200
       },
-      "jobTitle": "Founder and Chief Executive Officer",
+      "jobTitle": ["Founder and Chief Executive Officer, Examinaite", "Chief Marketing Officer, Annora"],
       "worksFor": {
         "@id": "https://gavindoyle.ie/#examinaite"
       },
@@ -155,7 +156,7 @@ export const examinaiteOrganizationSchema = {
   "legalName": "Examinaite Limited",
   "url": "https://examinaite.ie/",
   "logo": "https://examinaite.ie/images/logo.png",
-  "description": "AI-powered Leaving Certificate revision platform serving 2,000+ Irish students. Adaptive difficulty and personalized exam preparation.",
+  "description": "AI-powered exam preparation platform used by thousands of students across 90% of Irish secondary schools. Marks handwritten answers against official marking schemes.",
 
   "founder": {
     "@type": "Person",

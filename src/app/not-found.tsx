@@ -49,21 +49,24 @@ export default function NotFound() {
         <div className="mt-12 pt-8 border-t border-gray-800">
           <p className="text-gray-400 mb-4">Or pick your vibe:</p>
           <div className="flex flex-wrap justify-center gap-3">
-            <Link href="/employers" className="text-blue-400 hover:text-blue-300 transition-colors">
-              💼 Employers
+            <Link href="/professionals" className="text-blue-400 hover:text-blue-300 transition-colors">
+              💼 Professionals
             </Link>
             <Link href="/fans" className="text-purple-400 hover:text-purple-300 transition-colors">
               🎭 Fans
             </Link>
-            <Link href="/suitors" className="text-pink-400 hover:text-pink-300 transition-colors">
-              💕 Suitors
+            <Link href="/friends" className="text-green-400 hover:text-green-300 transition-colors">
+              🫶 Friends
+            </Link>
+            <Link href="/my-mam" className="text-pink-400 hover:text-pink-300 transition-colors">
+              ❤️ My Mam
             </Link>
             <Link href="/curious" className="text-yellow-400 hover:text-yellow-300 transition-colors">
-              🕵️ Curious
+              🕵️ Curious Stalkers
             </Link>
-            <Link href="/techies" className="text-cyan-400 hover:text-cyan-300 transition-colors">
-              ⚡ Techies
-            </Link>
+            <a href="/llms.txt" className="text-cyan-400 hover:text-cyan-300 transition-colors">
+              🤖 Bots
+            </a>
           </div>
         </div>
       </div>

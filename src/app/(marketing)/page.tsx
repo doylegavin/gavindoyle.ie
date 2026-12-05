@@ -5,6 +5,7 @@ import Image from 'next/image';
 import Footer from '@/components/Footer';
 import ContactModal from '@/components/ContactModal';
 import { gavinDoylePersonSchema } from '@/schemas/personSchema';
+import { PERSONAS, personaHref } from '@/data/personas';
 
 // Note: metadata export doesn't work in client components, so we'll use next/head alternative
 
@@ -132,76 +133,21 @@ export default function Home() {
       <div className={`whos-watching ${!isLoading ? 'active' : ''}`}>
         <h3 className="whos-watching-title">Who&apos;s watching?</h3>
         <div className="profiles-container">
-          <a href="/employers" className="profile">
-            <div className="profile-avatar">
-              <Image
-                src="/images/profiles/employers.png"
-                alt="Employers"
-                width={150}
-                height={150}
-                priority
-                style={{ objectFit: 'cover', borderRadius: '8px' }}
-              />
-              <div className="emoji-fallback">💼</div>
-            </div>
-            <div className="profile-name">Employers</div>
-          </a>
-          <a href="/fans" className="profile">
-            <div className="profile-avatar">
-              <Image
-                src="/images/profiles/fans.png"
-                alt="Fans"
-                width={150}
-                height={150}
-                priority
-                style={{ objectFit: 'cover', borderRadius: '8px' }}
-              />
-              <div className="emoji-fallback">🎭</div>
-            </div>
-            <div className="profile-name">Fans</div>
-          </a>
-          <a href="/suitors" className="profile">
-            <div className="profile-avatar">
-              <Image
-                src="/images/profiles/suitors.png"
-                alt="Suitors"
-                width={150}
-                height={150}
-                priority
-                style={{ objectFit: 'cover', borderRadius: '8px' }}
-              />
-              <div className="emoji-fallback">💕</div>
-            </div>
-            <div className="profile-name">Suitors</div>
-          </a>
-          <a href="/curious" className="profile">
-            <div className="profile-avatar">
-              <Image
-                src="/images/profiles/curious.png"
-                alt="Curious"
-                width={150}
-                height={150}
-                priority
-                style={{ objectFit: 'cover', borderRadius: '8px' }}
-              />
-              <div className="emoji-fallback">🕵️</div>
-            </div>
-            <div className="profile-name">Stalkers</div>
-          </a>
-          <a href="/techies" className="profile">
-            <div className="profile-avatar">
-              <Image
-                src="/images/profiles/engineers.png"
-                alt="Techies"
-                width={150}
-                height={150}
-                priority
-                style={{ objectFit: 'cover', borderRadius: '8px' }}
-              />
-              <div className="emoji-fallback">⚡</div>
-            </div>
-            <div className="profile-name">Techies</div>
-          </a>
+          {PERSONAS.map((p) => (
+            <a key={p.slug} href={personaHref(p)} className="profile">
+              <div className="profile-avatar">
+                <Image
+                  src={p.avatar}
+                  alt={p.name}
+                  width={150}
+                  height={150}
+                  priority
+                  style={{ objectFit: 'cover', borderRadius: '8px' }}
+                />
+              </div>
+              <div className="profile-name">{p.name}</div>
+            </a>
+          ))}
         </div>
       </div>
 

@@ -39,7 +39,7 @@ export default function PressPage() {
                 </a>
               </h3>
               <p className="press-excerpt">
-                Irish Independent features Examinaite&apos;s growth to 2,000+ students and the teacher-tech duo&apos;s innovative approach to AI-powered exam preparation as an alternative to traditional grinds.
+                Irish Independent features Examinaite&apos;s growth and the teacher-tech duo&apos;s innovative approach to AI-powered exam preparation as an alternative to traditional grinds.
               </p>
               <a href="https://m.independent.ie/irish-news/education/meet-the-teacher-tech-duo-using-ai-as-an-alternative-to-grinds-for-leaving-cert-students/a377696583.html" target="_blank" rel="noopener noreferrer" className="read-article">
                 Read Full Article →
@@ -120,7 +120,7 @@ export default function PressPage() {
               <div className="bio-text">
                 <h3>Professional Bio</h3>
                 <p>
-                  Gavin Doyle is an Irish educator-turned-founder and software developer. After 7 years teaching PE and Mathematics in secondary schools, he founded Examinaite, an AI-powered Leaving Certificate revision platform serving 2,000+ students. Beyond Examinaite, Gavin created The Kneecapp (bilingual lyrics translator) and GlórAI (Ireland&apos;s first Irish-language AI voice companion). He holds a Bachelor&apos;s in Education from Dublin City University and a Master&apos;s in Strength & Conditioning from Ulster University.
+                  Gavin Doyle is an Irish educator-turned-founder and software developer. After 7 years teaching PE and Mathematics in secondary schools, he founded Examinaite, an AI-powered exam preparation platform used by thousands of students across 90% of Irish secondary schools. Beyond Examinaite, Gavin created The Kneecapp (bilingual lyrics translator) and GlórAI (Ireland&apos;s first Irish-language AI voice companion). He holds a Bachelor&apos;s in Education from Dublin City University and a Master&apos;s in Strength & Conditioning from Ulster University.
                 </p>
                 <div className="bio-links">
                   <a href="/about">Full Bio</a>

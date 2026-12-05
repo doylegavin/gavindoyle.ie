@@ -6,7 +6,7 @@ export const metadata: Metadata = {
   description: 'Discover how a PE and Maths teacher became a self-taught developer and EdTech founder. Journey from classroom to startup, building Examinaite, GlórAI, and The Kneecapp while teaching full-time.',
   openGraph: {
     title: 'Discover Gavin Doyle | Teacher to Tech Founder Story',
-    description: 'Discover how a PE and Maths teacher became a self-taught developer and EdTech founder serving 2,000+ students.',
+    description: 'Discover how a PE and Maths teacher became a self-taught developer and EdTech founder used by thousands of students across 90% of Irish secondary schools.',
     url: 'https://gavindoyle.ie/curious',
     siteName: 'Gavin Doyle',
     type: 'profile',

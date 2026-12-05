@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { PERSONAS, getPersona } from '@/data/personas';
+import { PERSONAS, getPersona, personaHref } from '@/data/personas';
 
 interface NavLink {
   label: string;
@@ -119,10 +119,10 @@ export default function NetflixNavbar({ personaSlug, links }: NetflixNavbarProps
           {profileOpen && (
             <div className="nflx-dropdown nflx-profile-dropdown">
               {otherPersonas.map((p) => (
-                <Link key={p.slug} href={`/${p.slug}`} className="nflx-profile-item">
+                <a key={p.slug} href={personaHref(p)} className="nflx-profile-item">
                   <Image src={p.avatar} alt="" width={28} height={28} className="nflx-avatar" />
                   <span>{p.name}</span>
-                </Link>
+                </a>
               ))}
               <Link href="/" className="nflx-profile-item nflx-switch-profiles">
                 Switch Profiles

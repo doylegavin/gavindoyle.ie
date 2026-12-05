@@ -1,3 +1,4 @@
+import { BIO_DESCRIPTION } from '@/data/facts';
 interface JsonLdProps {
   data: object;
 }
@@ -17,13 +18,13 @@ export const personSchema = {
   "@type": "Person",
   "@id": "https://gavindoyle.ie/#gavin",
   "name": "Gavin Doyle",
-  "jobTitle": "Founder & CEO",
+  "jobTitle": ["Founder & CEO, Examinaite", "Chief Marketing Officer, Annora"],
   "worksFor": {
     "@type": "Organization",
     "name": "Examinaite",
     "url": "https://examinaite.ie"
   },
-  "description": "Irish educator-turned-founder and software developer. After 7 years teaching PE and Mathematics, founded Examinaite, an AI-powered exam preparation platform used by thousands of students across 90% of Irish secondary schools. Winner of three AI Awards 2026.",
+  "description": BIO_DESCRIPTION,
   "affiliation": {
     "@type": "Organization",
     "name": "Annora",

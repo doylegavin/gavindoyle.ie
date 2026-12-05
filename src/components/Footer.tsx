@@ -9,7 +9,10 @@ export default function Footer() {
     <footer className="site-footer">
       <div className="footer-content">
         <div className="footer-info">
-          <p>&copy; {currentYear} Gavin Doyle. All rights reserved.</p>
+          <p>
+            &copy; {currentYear} Gavin Doyle. All rights reserved. ·{' '}
+            <a href="/llms.txt" className="footer-llms">/llms.txt for the robots</a>
+          </p>
         </div>
 
         <div className="footer-socials">
@@ -85,6 +88,15 @@ export default function Footer() {
         .footer-info p {
           color: #999;
           font-size: 0.9rem;
+        }
+
+        .footer-info :global(a.footer-llms) {
+          color: #666;
+          text-decoration: none;
+        }
+
+        .footer-info :global(a.footer-llms):hover {
+          color: #e50914;
         }
 
         .footer-socials {

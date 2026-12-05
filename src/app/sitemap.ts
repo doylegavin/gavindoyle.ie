@@ -8,6 +8,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: '', priority: 1.0, changeFrequency: 'daily' as const },
     { url: '/about', priority: 0.95, changeFrequency: 'weekly' as const },
     { url: '/about/press', priority: 0.95, changeFrequency: 'weekly' as const },
+    { url: '/professionals', priority: 0.9, changeFrequency: 'weekly' as const },
   ].map((route) => ({
     url: `${baseUrl}${route.url}`,
     lastModified: new Date(),
@@ -15,22 +16,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: route.priority,
   }));
 
-  // Important profile pages
+  // Profile pages
   const profileRoutes = [
-    '/employers',
-    '/investors',
-    '/techies',
-  ].map((route) => ({
-    url: `${baseUrl}${route}`,
-    lastModified: new Date(),
-    changeFrequency: 'weekly' as const,
-    priority: 0.85,
-  }));
-
-  // Personal profile pages
-  const personalRoutes = [
     '/fans',
-    '/suitors',
+    '/friends',
+    '/my-mam',
     '/curious',
   ].map((route) => ({
     url: `${baseUrl}${route}`,
@@ -42,7 +32,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // Supporting pages
   const supportingRoutes = [
     '/about/awards',
-    '/about/cv',
     '/contact',
     '/projects',
     '/blog',
@@ -69,7 +58,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     ...highPriorityRoutes,
     ...profileRoutes,
-    ...personalRoutes,
     ...supportingRoutes,
     ...projects,
   ];
