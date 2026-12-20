@@ -118,7 +118,7 @@ export default function ProfessionalsPage() {
             description="My first newspaper article — Examinaite in the Irish Times."
             imageUrl="/images/personas/employers/examinaite_irish_times_article.png"
             tags={['Irish Times', 'Examinaite', 'Milestone']}
-            imagePosition={8}
+            imagePosition={10}
           />
           <NetflixCard
             title="Irish Independent"
@@ -170,7 +170,7 @@ export default function ProfessionalsPage() {
             title="Freelance Developer"
             subtitle="2024 — present"
             description="Client sites built end-to-end with React, Next.js and Tailwind. 95+ Lighthouse scores across all projects."
-            imageUrl="/images/projects/dronan-dashboard.jpg"
+            imageUrl="/images/personas/employers/dronan-weddings.png"
             tags={['Freelance', 'React', 'Next.js']}
             imagePosition={5}
           />
@@ -206,6 +206,7 @@ export default function ProfessionalsPage() {
             subtitle="AI-powered revision"
             description="Screenshot of the Examinaite platform — AI-powered revision built for the Irish curriculum."
             imageUrl="/images/personas/employers/examinaite1.png"
+            imageFit="contain"
             tags={['Examinaite', 'AI', 'EdTech']}
             imagePosition={8}
           />
@@ -223,14 +224,6 @@ export default function ProfessionalsPage() {
             description="AI-generated Leaving Cert questions aligned with official marking schemes."
             imageUrl="/images/personas/employers/examinaite3.png"
             tags={['Questions', 'AI', 'Leaving Cert']}
-            imagePosition={8}
-          />
-          <NetflixCard
-            title="Early Development"
-            subtitle="Where it started"
-            description="An early screenshot of Examinaite's development — built solo, from scratch."
-            imageUrl="/images/projects/examinaite-hero.jpg"
-            tags={['Early', 'Solo Build', 'Origin']}
             imagePosition={8}
           />
         </NavSection>

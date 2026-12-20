@@ -3,6 +3,7 @@
 import React from 'react';
 import NetflixCard from '@/components/NetflixCard';
 import Billboard from '@/components/Billboard';
+import { HEROES } from '@/data/heroes';
 import { NavigationProvider } from '@/components/NavigationProvider';
 import NavSection from '@/components/NavSection';
 
@@ -15,8 +16,9 @@ export default function CuriousPage() {
           title="The Deep Dive"
           tagline="Everything you wanted to know"
           description="Welcome to the rabbit hole! This is where you'll find the real Gavin Doyle - the good, the bad, and the beautifully messy. From childhood memories to current obsessions, from embarrassing moments to proud achievements."
-          imageUrl="/images/ProfilePic.jpg"
-          imagePosition={7}
+          imageUrl={HEROES.curious.image}
+          focalDesktop={HEROES.curious.focalDesktop}
+          focalMobile={HEROES.curious.focalMobile}
           match="100% Match"
           year="2026"
           parts="28 Seasons"

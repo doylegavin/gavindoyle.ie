@@ -25,8 +25,8 @@ const bebasNeue = Bebas_Neue({
 });
 
 export const metadata: Metadata = {
-  title: "G's Portfolio - Who's Watching?",
-  description: "Personal website and portfolio of G - discover different perspectives for employers, fans, stalkers, techies, and suiters.",
+  title: "Gavin Doyle | Who's Watching?",
+  description: "Gavin Doyle: founder of Examinaite, former Maths & PE teacher and 3x AI Award winner. Pick a profile: Professionals, Fans, Friends, My Mam and more.",
 };
 
 export default function RootLayout({

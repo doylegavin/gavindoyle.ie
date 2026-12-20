@@ -2,6 +2,7 @@
 
 import { useState, useRef, useEffect, forwardRef } from 'react';
 import Image from 'next/image';
+import { CARD_FOCAL } from '@/data/focal-points';
 
 interface NetflixCardProps {
   title: string;
@@ -22,6 +23,8 @@ interface NetflixCardProps {
   cardIndex?: number;
   /** Image vertical position: 10=top, 5=middle (default), 1=bottom */
   imagePosition?: number;
+  /** 'contain' shows the whole image on white (for wide logos/wordmarks) */
+  imageFit?: 'cover' | 'contain';
 }
 
 /** Deterministic 91-99% match from the title, so SSR and client agree. */
@@ -48,11 +51,16 @@ const NetflixCard = forwardRef<HTMLDivElement, NetflixCardProps>(({
   onMouseEnter,
   onKeyDown,
   cardIndex,
-  imagePosition = 5
+  imagePosition = 5,
+  imageFit = 'cover'
 }, ref) => {
   // Convert position (1-10) to CSS percentage (100%-0%)
   const clampedPosition = Math.max(1, Math.min(10, imagePosition));
   const positionPercent = ((10 - clampedPosition) / 9) * 100;
+  // Face-aware crop where we have one; otherwise the hand-set position.
+  const objectPosition = CARD_FOCAL[imageUrl] ?? `center ${positionPercent}%`;
+  const hoveredRef = useRef(false);
+  const fitBg = imageFit === 'contain' ? { background: '#fff' } : undefined;
   const [isModalOpen, setIsModalOpen] = useState(false);
   const internalRef = useRef<HTMLDivElement>(null);
   const cardRef = (ref as React.RefObject<HTMLDivElement>) || internalRef;
@@ -77,17 +85,29 @@ const NetflixCard = forwardRef<HTMLDivElement, NetflixCardProps>(({
   };
 
   const handleMouseEnter = () => {
+    hoveredRef.current = true;
     if (onMouseEnter) {
       onMouseEnter();
     }
   };
 
+  const handleMouseLeave = () => {
+    hoveredRef.current = false;
+  };
+
   const closeModal = () => {
     setIsModalOpen(false);
+    // With a mouse, don't leave the card focused (and outlined) after closing
+    if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+      cardRef.current?.blur();
+    }
   };
 
   useEffect(() => {
-    if (isActive && cardRef.current) {
+    // Keyboard navigation moves focus to the active card. A mouse hover also
+    // marks a card active, but focusing it then would scroll the row under
+    // the pointer, so only focus when the pointer isn't on it.
+    if (isActive && cardRef.current && !hoveredRef.current) {
       cardRef.current.focus();
     }
   }, [isActive, cardRef]);
@@ -120,6 +140,7 @@ const NetflixCard = forwardRef<HTMLDivElement, NetflixCardProps>(({
         onKeyDown={handleKeyDown}
         onFocus={handleFocus}
         onMouseEnter={handleMouseEnter}
+        onMouseLeave={handleMouseLeave}
         onClick={() => setIsModalOpen(true)}
         tabIndex={0}
         role="button"
@@ -127,13 +148,13 @@ const NetflixCard = forwardRef<HTMLDivElement, NetflixCardProps>(({
         data-card-index={cardIndex}
       >
         {/* Artwork */}
-        <div className="netflix-card-image">
+        <div className="netflix-card-image" style={fitBg}>
           <Image
             src={imageUrl}
             alt={title}
             fill
             sizes="(max-width: 768px) 78vw, (max-width: 1024px) 33vw, 25vw"
-            style={{ objectFit: 'cover', objectPosition: `center ${positionPercent}%` }}
+            style={{ objectFit: imageFit, objectPosition }}
             draggable={false}
           />
           <span className="netflix-card-logo" aria-hidden="true">G</span>
@@ -211,13 +232,13 @@ const NetflixCard = forwardRef<HTMLDivElement, NetflixCardProps>(({
               <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2"><path d="M6 6l12 12M18 6L6 18" strokeLinecap="round" /></svg>
             </button>
 
-            <div className="netflix-modal-hero">
+            <div className="netflix-modal-hero" style={fitBg}>
               <Image
                 src={imageUrl}
                 alt={title}
                 fill
                 sizes="(max-width: 768px) 100vw, 850px"
-                style={{ objectFit: 'cover', objectPosition: `center ${positionPercent}%` }}
+                style={{ objectFit: imageFit, objectPosition }}
                 priority
               />
               <div className="netflix-modal-hero-fade" aria-hidden="true" />

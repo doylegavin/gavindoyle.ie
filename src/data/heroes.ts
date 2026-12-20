@@ -33,15 +33,16 @@ export const HEROES: Record<string, HeroConfig> = {
     textSide: 'left',
   },
   'my-mam': {
-    image: '/images/MeandNanawithIrishTimes.jpeg',
-    focalDesktop: 'center 30%',
-    focalMobile: 'center 30%',
-    textSide: 'right',
+    // Mam, Dad and me on their first trip up to Belfast. Mam is centre frame.
+    image: '/images/personas/fans/parents-first-trip-to-belfast.JPG',
+    focalDesktop: 'center 60%',
+    focalMobile: '93% center', // portrait crop fits two of us: Mam and me
+    textSide: 'left',
   },
   curious: {
     image: '/images/ProfilePic.jpg',
-    focalDesktop: 'center 35%',
-    focalMobile: 'center 30%',
+    focalDesktop: 'center 52%', // was 35%: showed the wall above my head
+    focalMobile: 'center 33%', // same crop phones had before
     textSide: 'left',
   },
 };

@@ -9,32 +9,33 @@ import { PERSONAS, personaHref } from '@/data/personas';
 
 // Note: metadata export doesn't work in client components, so we'll use next/head alternative
 
-// The intro plays once per browser session. Coming back to the home page in
-// the same session (or with reduced motion on) goes straight to the profiles.
-const INTRO_KEY = 'gd-intro-seen';
+// The "G" intro plays on every full page load, including a refresh. It's
+// skipped when you come back to the home page from another page on the site,
+// and for anyone with reduced motion turned on. Tap/click/any key skips it.
 const INTRO_MS = 4000; // the "G" animation finishes at 4s
-const SKIP_INTRO_SCRIPT = `try{if(sessionStorage.getItem('${INTRO_KEY}')==='1'||matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.setAttribute('data-intro','skip')}}catch(e){}`;
+const SKIP_INTRO_SCRIPT = `try{var n=performance.getEntriesByType('navigation')[0],t=n?n.type:'navigate',s=false;if(matchMedia('(prefers-reduced-motion: reduce)').matches){s=true}else if(t!=='reload'){if(t==='back_forward'){s=true}else if(document.referrer){s=new URL(document.referrer).origin===location.origin}}window.__gdIntro=s?'skip':'play';if(s){document.documentElement.setAttribute('data-intro','skip')}else{document.documentElement.removeAttribute('data-intro')}}catch(e){}`;
+
+type IntroWindow = Window & { __gdIntro?: 'play' | 'skip' };
 
 export default function Home() {
   const [isLoading, setIsLoading] = useState(true);
 
-  useLayoutEffect(() => {
-    let skip = false;
-    try {
-      skip =
-        sessionStorage.getItem(INTRO_KEY) === '1' ||
-        window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      sessionStorage.setItem(INTRO_KEY, '1');
-    } catch {
-      // Storage blocked (private mode etc.): just play the intro.
-    }
+  // Once the intro has finished (or been skipped), later in-app visits to the
+  // home page in this page load go straight to the profiles.
+  const endIntro = () => {
+    (window as IntroWindow).__gdIntro = 'skip';
+    setIsLoading(false);
+  };
 
-    if (skip) {
+  useLayoutEffect(() => {
+    // Set to 'play' by SKIP_INTRO_SCRIPT on a full page load. Anything else
+    // means we arrived by in-app navigation from another page: skip it.
+    if ((window as IntroWindow).__gdIntro !== 'play') {
       setIsLoading(false);
       return;
     }
 
-    const finish = () => setIsLoading(false);
+    const finish = endIntro;
     const timer = window.setTimeout(finish, INTRO_MS);
     window.addEventListener('keydown', finish, { once: true });
 
@@ -99,7 +100,7 @@ export default function Home() {
         className={`loading-screen ${!isLoading ? 'hidden' : ''}`}
         id="loadingScreen"
         aria-hidden="true"
-        onClick={() => setIsLoading(false)}
+        onClick={endIntro}
       >
         <div id="container">
           <div className="netflixintro" data-letter="G">

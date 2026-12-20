@@ -3679,3 +3679,164 @@ a.channel-tile:hover::before {
     padding-right: 16px;
   }
 }
+
+/* ============================================================
+   DESKTOP CARD PASS (mouse/trackpad only) — Dec 2026
+   Replaces the slow 1.5x hover popper. The card under the pointer
+   lifts slightly and its info slides up over the bottom of the
+   photo, quickly. Nothing spills out of the row, so rows sit at a
+   normal spacing, and only the hovered card is ever highlighted
+   (the old code left the last-hovered card marked .active).
+   Touch devices are untouched (see MOBILE OVERHAUL above).
+   ============================================================ */
+@media (hover: hover) and (pointer: fine) {
+  /* Normal row rhythm: no padding reserved for a giant popper */
+  .netflix-grid {
+    padding-top: 14px;
+    padding-bottom: 18px;
+  }
+
+  .netflix-row {
+    margin-bottom: 0;
+  }
+
+  .row-paddle {
+    top: 14px;
+    bottom: 18px;
+  }
+
+  /* Rest state, including cards the mouse has left */
+  .netflix-card,
+  .netflix-card.active,
+  .netflix-card.highlighted,
+  .netflix-page:not(.keyboard-nav-active) .netflix-card.active,
+  .netflix-page:not(.keyboard-nav-active) .netflix-card.highlighted {
+    transform: none;
+    box-shadow: none;
+    z-index: auto;
+    transition: transform 0.16s ease-out, box-shadow 0.16s ease-out;
+    transition-delay: 0s;
+  }
+
+  /* Hover (mouse) or active card (arrow-key navigation) */
+  .netflix-page:not(.keyboard-nav-active) .netflix-card:hover,
+  .netflix-page.keyboard-nav-active .netflix-card.active {
+    transform: scale(1.06);
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.6);
+    z-index: 20;
+    /* a beat so sweeping the mouse across a row doesn't flicker */
+    transition-delay: 0.05s;
+  }
+
+  /* Photos keep their rounded corners in every state */
+  .netflix-card .netflix-card-image,
+  .netflix-card.active .netflix-card-image,
+  .netflix-card.highlighted .netflix-card-image,
+  .netflix-card:focus-visible .netflix-card-image,
+  .netflix-page:not(.keyboard-nav-active) .netflix-card:hover .netflix-card-image {
+    border-radius: 6px;
+  }
+
+  /* Info panel now overlays the bottom of the photo */
+  .netflix-card-panel {
+    top: auto;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 36px 12px 10px;
+    gap: 3px;
+    border-radius: 0 0 6px 6px;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.92) 0%, rgba(0, 0, 0, 0.7) 45%, rgba(0, 0, 0, 0) 100%);
+    box-shadow: none;
+    opacity: 0;
+    transform: translateY(6px);
+    pointer-events: none;
+    transition: opacity 0.14s ease-out, transform 0.14s ease-out;
+    transition-delay: 0s;
+  }
+
+  .netflix-page:not(.keyboard-nav-active) .netflix-card.active .netflix-card-panel,
+  .netflix-page:not(.keyboard-nav-active) .netflix-card.highlighted .netflix-card-panel {
+    opacity: 0;
+    transform: translateY(6px);
+    pointer-events: none;
+  }
+
+  .netflix-page:not(.keyboard-nav-active) .netflix-card:hover .netflix-card-panel,
+  .netflix-page.keyboard-nav-active .netflix-card.active .netflix-card-panel,
+  .netflix-card:focus-visible .netflix-card-panel {
+    opacity: 1;
+    transform: none;
+    pointer-events: auto;
+    transition-delay: 0.05s;
+  }
+
+  .netflix-card-actions {
+    position: absolute;
+    right: 10px;
+    bottom: 10px;
+    gap: 6px;
+  }
+
+  .netflix-card-panel-title {
+    font-size: 0.95rem;
+    padding-right: 72px;
+  }
+
+  .netflix-card-panel-meta {
+    gap: 8px;
+    padding-right: 72px;
+  }
+
+  .netflix-card-match,
+  .netflix-card-panel-subtitle {
+    font-size: 0.78rem;
+  }
+
+  .netflix-card-panel-tags {
+    display: none;
+  }
+
+  .card-btn {
+    width: 28px;
+    height: 28px;
+  }
+
+  .card-btn svg {
+    width: 13px;
+    height: 13px;
+  }
+
+  /* Outline only for keyboard users, and as a full box now that the
+     panel no longer hangs below the card */
+  .netflix-page:not(.keyboard-nav-active) .netflix-card.active::before {
+    display: none;
+  }
+
+  .netflix-page.keyboard-nav-active .netflix-card.active::before,
+  .netflix-card:focus-visible::before {
+    display: block;
+    inset: -5px;
+    border: 3px solid #fff;
+    border-radius: 9px;
+  }
+
+  .netflix-card .netflix-card-panel::after {
+    display: none;
+  }
+
+  /* Row title goes red only while you're on that row */
+  .netflix-page:not(.keyboard-nav-active) .netflix-section:has(.netflix-card.active) .netflix-section-title {
+    color: #fff;
+  }
+
+  .netflix-page:not(.keyboard-nav-active) .netflix-section:has(.netflix-card:hover) .netflix-section-title {
+    color: #e50914;
+  }
+
+  /* Top 10 numbers sit on the card's bottom edge (there's no action bar
+     under the card any more) */
+  .top10-number {
+    margin-bottom: -6px;
+  }
+}
