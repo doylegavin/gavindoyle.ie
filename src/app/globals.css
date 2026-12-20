@@ -1011,14 +1011,31 @@ body {
   display: none;
   min-height: 100vh;
   background: linear-gradient(135deg, #0c0c0c 0%, #1a1a1a 100%);
-  padding: 40px 20px;
+  padding:
+    max(32px, env(safe-area-inset-top))
+    max(20px, env(safe-area-inset-right))
+    max(32px, env(safe-area-inset-bottom))
+    max(20px, env(safe-area-inset-left));
   justify-content: center;
   align-items: center;
   flex-direction: column;
 }
 
-.whos-watching.active {
+@supports (height: 100svh) {
+  .whos-watching {
+    min-height: 100svh;
+  }
+}
+
+.whos-watching.active,
+html[data-intro="skip"] .whos-watching {
   display: flex;
+}
+
+/* Returning visitors (same session) and reduced-motion users skip the intro.
+   Set by an inline script on the home page before first paint. */
+html[data-intro="skip"] .loading-screen {
+  display: none;
 }
 
 .whos-watching h1 {
@@ -1029,73 +1046,124 @@ body {
   letter-spacing: 2px;
 }
 
+/* Profile grid: 3 across x 2 rows on bigger screens, 2 across x 3 rows on
+   phones. Avatar size scales with the viewport so both rows always fit on
+   one screen without scrolling. */
 .profiles-container {
-  display: flex;
-  gap: 40px;
-  flex-wrap: wrap;
+  --avatar: clamp(120px, min(13vw, 19vh), 180px);
+  display: grid;
+  grid-template-columns: repeat(3, var(--avatar));
+  column-gap: clamp(28px, 4vw, 56px);
+  row-gap: clamp(20px, 3.5vh, 40px);
   justify-content: center;
-  max-width: 1200px;
 }
 
 .profile {
   display: flex;
   flex-direction: column;
   align-items: center;
+  gap: 12px;
+  width: var(--avatar);
+  color: inherit;
+  text-decoration: none;
   cursor: pointer;
-  transition: transform 0.3s ease;
-  padding: 20px;
-  border-radius: 8px;
-}
-
-.profile:hover {
-  transform: scale(1.1);
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-touch-callout: none;
+  touch-action: manipulation;
+  -webkit-user-select: none;
+  user-select: none;
 }
 
 .profile-avatar {
-  width: 150px;
-  height: 150px;
-  border-radius: 8px;
-  margin-bottom: 15px;
-  background: linear-gradient(45deg, #e50914, #f40612);
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  font-size: 60px;
-  font-weight: bold;
-  color: white;
-  text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
-  transition: box-shadow 0.3s ease;
   position: relative;
+  width: var(--avatar);
+  height: var(--avatar);
+  border-radius: 8px;
   overflow: hidden;
+  background: #1f1f1f;
+  box-shadow: 0 0 0 0 transparent;
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
 }
 
 .profile-avatar img {
+  display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
   border-radius: 8px;
-}
-
-.profile-avatar .emoji-fallback {
-  display: none;
-  width: 100%;
-  height: 100%;
-  justify-content: center;
-  align-items: center;
-  font-size: 60px;
-  font-weight: bold;
-  color: white;
-  text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
-}
-
-.profile:hover .profile-avatar {
-  box-shadow: 0 0 20px rgba(229, 9, 20, 0.6);
+  pointer-events: none;
+  -webkit-user-drag: none;
 }
 
 .profile-name {
-  font-size: 1.3rem;
-  color: #ccc;
+  max-width: 100%;
+  font-size: clamp(1rem, 1.4vw, 1.3rem);
+  line-height: 1.2;
+  color: #b3b3b3;
   font-weight: 400;
+  text-align: center;
+  white-space: nowrap;
+  transition: color 0.18s ease;
+}
+
+/* Keyboard focus */
+.profile:focus-visible .profile-avatar {
+  box-shadow: 0 0 0 3px #fff;
+}
+
+.profile:focus-visible .profile-name {
+  color: #fff;
+}
+
+/* Hover only where there's a real mouse, so a tap on a phone never leaves a
+   profile stuck in its hover state. */
+@media (hover: hover) and (pointer: fine) {
+  .profile:hover .profile-avatar {
+    transform: scale(1.05);
+    box-shadow: 0 0 0 3px #fff;
+  }
+
+  .profile:hover .profile-name {
+    color: #fff;
+  }
+}
+
+/* Press feedback (mouse and touch) */
+.profile:active .profile-avatar {
+  transform: scale(0.96);
+}
+
+/* Tablets: still 3 across, but bigger avatars than the desktop formula gives */
+@media (min-width: 641px) and (max-width: 1024px) {
+  .profiles-container {
+    --avatar: clamp(120px, min(22vw, 19vh), 180px);
+  }
+}
+
+@media (max-width: 640px) {
+  .profiles-container {
+    --avatar: min(38vw, 21vh, 168px);
+    grid-template-columns: repeat(2, var(--avatar));
+    column-gap: clamp(20px, 8vw, 40px);
+    row-gap: clamp(18px, 3vh, 28px);
+  }
+
+  .profile {
+    gap: 8px;
+  }
+
+  .profile-name {
+    font-size: 1rem;
+  }
+}
+
+@supports (height: 100svh) {
+  @media (max-width: 640px) {
+    .profiles-container {
+      --avatar: min(38vw, 21svh, 168px);
+    }
+  }
 }
 
 /* Main Portfolio Pages */
@@ -1292,16 +1360,6 @@ body {
 
 /* Responsive Design */
 @media (max-width: 768px) {
-  .profiles-container {
-      gap: 30px;
-  }
-  
-  .profile-avatar {
-      width: 120px;
-      height: 120px;
-      font-size: 50px;
-  }
-  
   .whos-watching h1 {
       font-size: 2.5rem;
   }

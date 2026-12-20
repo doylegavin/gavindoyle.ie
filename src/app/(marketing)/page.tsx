@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useEffect, useState } from 'react';
+import React, { useLayoutEffect, useState } from 'react';
 import Image from 'next/image';
 import Footer from '@/components/Footer';
 import ContactModal from '@/components/ContactModal';
@@ -9,16 +9,39 @@ import { PERSONAS, personaHref } from '@/data/personas';
 
 // Note: metadata export doesn't work in client components, so we'll use next/head alternative
 
+// The intro plays once per browser session. Coming back to the home page in
+// the same session (or with reduced motion on) goes straight to the profiles.
+const INTRO_KEY = 'gd-intro-seen';
+const INTRO_MS = 4000; // the "G" animation finishes at 4s
+const SKIP_INTRO_SCRIPT = `try{if(sessionStorage.getItem('${INTRO_KEY}')==='1'||matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.setAttribute('data-intro','skip')}}catch(e){}`;
+
 export default function Home() {
   const [isLoading, setIsLoading] = useState(true);
 
-  useEffect(() => {
-    // Loading animation timer
-    const timer = setTimeout(() => {
-      setIsLoading(false);
-    }, 5000);
+  useLayoutEffect(() => {
+    let skip = false;
+    try {
+      skip =
+        sessionStorage.getItem(INTRO_KEY) === '1' ||
+        window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      sessionStorage.setItem(INTRO_KEY, '1');
+    } catch {
+      // Storage blocked (private mode etc.): just play the intro.
+    }
 
-    return () => clearTimeout(timer);
+    if (skip) {
+      setIsLoading(false);
+      return;
+    }
+
+    const finish = () => setIsLoading(false);
+    const timer = window.setTimeout(finish, INTRO_MS);
+    window.addEventListener('keydown', finish, { once: true });
+
+    return () => {
+      window.clearTimeout(timer);
+      window.removeEventListener('keydown', finish);
+    };
   }, []);
 
   const contactOptions = [
@@ -68,8 +91,16 @@ export default function Home() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(gavinDoylePersonSchema) }}
       />
 
-      {/* Loading Screen */}
-      <div className={`loading-screen ${!isLoading ? 'hidden' : ''}`} id="loadingScreen">
+      {/* Runs before first paint: skips the intro for returning visitors */}
+      <script dangerouslySetInnerHTML={{ __html: SKIP_INTRO_SCRIPT }} />
+
+      {/* Loading Screen (tap or click to skip) */}
+      <div
+        className={`loading-screen ${!isLoading ? 'hidden' : ''}`}
+        id="loadingScreen"
+        aria-hidden="true"
+        onClick={() => setIsLoading(false)}
+      >
         <div id="container">
           <div className="netflixintro" data-letter="G">
             <div className="helper-1">
@@ -138,11 +169,12 @@ export default function Home() {
               <div className="profile-avatar">
                 <Image
                   src={p.avatar}
-                  alt={p.name}
-                  width={150}
-                  height={150}
+                  alt=""
+                  width={180}
+                  height={180}
+                  sizes="(max-width: 640px) 38vw, 180px"
                   priority
-                  style={{ objectFit: 'cover', borderRadius: '8px' }}
+                  draggable={false}
                 />
               </div>
               <div className="profile-name">{p.name}</div>
@@ -242,8 +274,9 @@ export default function Home() {
 
     <style jsx>{`
       .whos-watching-title {
-        font-size: 3.5rem;
-        margin-bottom: 50px;
+        font-size: clamp(2rem, 5vw, 3.5rem);
+        margin: 0 0 clamp(24px, 5vh, 50px);
+        line-height: 1.1;
         text-align: center;
         font-weight: 400;
         letter-spacing: 2px;
